@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>The Architecture of Intelligence | Gemini 3 & Agentic Loops</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    body {
+      font-family: 'Space Mono', monospace;
+      background-color: #faf9f4;
+      color: #1b1c19;
+    }
+    h1, h2, h3, h4, .headline-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Risograph Grain Filter */
+    .grain-overlay {
+      pointer-events: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 9999;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Halftone Dither Pattern */
+    .halftone-bg {
+      background-image: radial-gradient(#0047ab 15%, transparent 16%);
+      background-size: 4px 4px;
+    }
+
+    .no-radius {
+      border-radius: 0px !important;
+    }
+
+    .step-card:hover {
+      transform: translateY(-5px);
+      transition: all 0.3s ease;
+    }
+  </style>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#00327d",
+            "secondary": "#b72119",
+            "tertiary": "#363636",
+            "surface": "#faf9f4",
+            "surface-container": "#efeee9",
+            "on-surface": "#1b1c19",
+            "outline-variant": "#c3c6d5",
+          },
+          fontFamily: {
+            "headline": ["Space Grotesk"],
+            "body": ["Space Mono"],
+          },
+          borderRadius: {"DEFAULT": "0px"},
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-surface selection:bg-secondary selection:text-white overflow-x-hidden">
+  <div class="grain-overlay"></div>
+
+  <header class="fixed top-0 w-full flex justify-between items-center px-6 py-4 mx-auto bg-[#faf9f4]/80 backdrop-blur-md z-50 border-b-[0.5px] border-[#0047ab]/15">
+    <div class="text-2xl font-black tracking-tighter text-[#0047ab] font-headline uppercase">
+      The Architecture of Intelligence
+    </div>
+    <nav class="hidden md:flex gap-8 items-center">
+      <a class="text-[#363636] font-mono text-[10px] uppercase hover:text-secondary transition-colors" href="#foundations">01. Foundations</a>
+      <a class="text-[#363636] font-mono text-[10px] uppercase hover:text-secondary transition-colors" href="#core">02. Neural Core</a>
+      <a class="text-[#363636] font-mono text-[10px] uppercase hover:text-secondary transition-colors" href="#entropy">03. Entropy</a>
+      <a class="text-[#b72119] font-bold border-b-2 border-secondary font-mono text-[10px] uppercase" href="#agency">04. Agency</a>
+      <a class="text-[#363636] font-mono text-[10px] uppercase hover:text-secondary transition-colors" href="#demo">05. Demo</a>
+    </nav>
+  </header>
+
+  <main class="pt-24">
+    <section class="relative min-h-screen flex flex-col justify-center px-6 md:px-12 border-b border-outline-variant/15 overflow-hidden" id="hero">
+      <div class="absolute right-0 top-0 w-1/3 h-full halftone-bg opacity-10 hidden md:block"></div>
+      <div class="relative z-10 max-w-6xl">
+        <span class="text-secondary font-mono text-sm uppercase tracking-[0.3em] mb-4 block">Archive Ref: GEN-AI-LEADER-2026</span>
+        <h1 class="text-6xl md:text-[9rem] font-bold leading-[0.85] tracking-tighter text-primary mb-8 font-headline uppercase">
+          BEYOND <br/>
+          <span class="text-secondary">PREDICTION:</span> <br/>
+          LOGIC & <br/>
+          AGENCY
+        </h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-16 items-start">
+          <p class="text-lg text-on-surface/80 leading-relaxed font-body border-l-4 border-primary pl-6">
+            Comprendiendo la transición de los modelos discriminativos a los sistemas agenticos multimodales con Gemini 3.
+          </p>
+          <div class="flex flex-col gap-2 font-mono text-[10px] uppercase tracking-widest">
+            <div class="flex justify-between border-b border-outline-variant/30 pb-2">
+              <span>Location</span> <span>GDG Pereira / Colombia</span>
+            </div>
+            <div class="flex justify-between border-b border-outline-variant/30 pb-2">
+              <span>Lead</span> <span class="text-secondary">Melissa Escobar Gutierrez</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="foundations" class="py-32 px-6 md:px-12 border-b border-outline-variant/15 bg-surface-container-low">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-baseline border-b-4 border-primary pb-4 mb-16">
+          <h2 class="text-7xl font-bold text-primary font-headline tracking-tighter uppercase">01. Foundations</h2>
+          <span class="font-mono text-sm tracking-widest opacity-50 uppercase">Predictive vs Generative</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+          <div class="space-y-8">
+            <h3 class="text-4xl font-bold text-secondary font-headline uppercase">Modelos Predictivos</h3>
+            <div class="text-3xl font-mono py-6 border-y border-outline-variant/30">
+              $$y = f(x)$$
+            </div>
+            <p class="text-base leading-relaxed opacity-80">
+              En el ML tradicional, aprendemos la relación entre datos (**x**) y etiquetas (**y**). El rendimiento es un subproducto directo de la <strong>calidad y cantidad</strong> de datos estructurados.
+            </p>
+            <ul class="font-mono text-xs space-y-2 opacity-70 uppercase">
+              <li>&bull; Aprendizaje Supervisado: Data + Labels</li>
+              <li>&bull; Aprendizaje No Supervisado: Pattern Discovery</li>
+            </ul>
+          </div>
+          <div class="bg-primary text-white p-12 halftone-bg relative overflow-hidden">
+            <div class="relative z-10">
+              <h4 class="text-2xl font-bold mb-6 font-headline uppercase">The Generative Shift</h4>
+              <p class="text-sm leading-relaxed opacity-90 mb-8">
+                Ya no clasificamos; aprendemos la distribución subyacente para generar nuevos datos. De una función determinista a un <strong>Espacio Probabilístico</strong> de infinitas posibilidades.
+              </p>
+              <div class="p-4 border border-white/30 font-mono text-center uppercase tracking-widest bg-white/5">
+                Pattern Recognition &rarr; Pattern Synthesis
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="core" class="py-32 px-6 md:px-12 bg-surface">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-7xl font-bold text-primary font-headline tracking-tighter uppercase mb-16 text-center">02. Neural Core</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="border-2 border-primary p-8 space-y-6 step-card bg-white">
+            <span class="material-symbols-outlined text-secondary scale-[2]">hub</span>
+            <h4 class="text-2xl font-bold font-headline uppercase">Parámetros</h4>
+            <p class="text-xs opacity-70 leading-relaxed">Representan la "Inteligencia Estática". Son los pesos aprendidos que determinan la capacidad de razonamiento y matices del modelo.</p>
+          </div>
+          <div class="border-2 border-primary p-8 space-y-6 step-card bg-white">
+            <span class="material-symbols-outlined text-secondary scale-[2]">token</span>
+            <h4 class="text-2xl font-bold font-headline uppercase">Tokens</h4>
+            <p class="text-xs opacity-70 leading-relaxed">La "Memoria de Trabajo". Gemini 3 procesa hasta 1M+ tokens, permitiendo digerir repositorios de código completos en un solo prompt.</p>
+          </div>
+          <div class="border-2 border-primary p-8 space-y-6 step-card bg-white">
+            <span class="material-symbols-outlined text-secondary scale-[2]">view_in_ar</span>
+            <h4 class="text-2xl font-bold font-headline uppercase">Multimodal</h4>
+            <p class="text-xs opacity-70 leading-relaxed">Comprensión nativa. El modelo procesa texto, imagen y video en un mismo espacio latente, sin traducciones intermedias.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="entropy" class="py-32 px-6 md:px-12 bg-tertiary text-white relative overflow-hidden">
+      <div class="absolute left-0 top-0 w-full h-full halftone-bg opacity-5"></div>
+      <div class="max-w-7xl mx-auto relative z-10">
+        <h2 class="text-6xl font-bold font-headline tracking-tighter mb-16 uppercase">03. Entropy & Error</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div class="space-y-8">
+            <p class="text-xl font-mono text-secondary uppercase tracking-widest">Limitaciones Críticas:</p>
+            <div class="grid grid-cols-1 gap-4 font-mono text-[11px] opacity-80 uppercase">
+              <div class="border-l-2 border-secondary pl-4">Hallucinations: Prioridad a la coherencia sobre la verdad.</div>
+              <div class="border-l-2 border-secondary pl-4">Knowledge Cutoff: Desconexión temporal del mundo real.</div>
+              <div class="border-l-2 border-secondary pl-4">Edge Cases: Fallos en escenarios de baja probabilidad.</div>
+              <div class="border-l-2 border-secondary pl-4">Bias: Reflejo de sesgos en el set de entrenamiento.</div>
+              <div class="border-l-2 border-secondary pl-4">Dependencia de Datos: La calidad del output sigue siendo esclava de la calidad del contexto entregado.</div>
+            </div>
+          </div>
+          <div class="bg-white/10 p-10 border border-white/20 backdrop-blur-sm">
+            <h4 class="text-2xl font-bold font-headline mb-6 uppercase">The Solution: Grounding</h4>
+            <p class="text-sm opacity-70 leading-relaxed mb-8">
+              Superamos la entropía mediante <strong>RAG (Retrieval-Augmented Generation)</strong>. Anclamos el modelo a fuentes de verdad externas en tiempo real para eliminar la alucinación.
+            </p>
+            <div class="flex items-center gap-4 text-xs font-bold uppercase">
+              <span class="bg-secondary px-3 py-1">Reliability</span>
+              <span class="material-symbols-outlined">trending_flat</span>
+              <span class="bg-primary px-3 py-1">Precision</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="agency" class="py-32 px-6 md:px-12 bg-surface">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-baseline border-b-4 border-secondary pb-4 mb-16">
+          <h2 class="text-7xl font-bold text-secondary font-headline tracking-tighter uppercase">04. Agentic Logic</h2>
+          <span class="font-mono text-sm tracking-widest opacity-50 uppercase">Observe &bull; Plan &bull; Act</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+          <div class="space-y-8">
+            <h3 class="text-4xl font-bold text-primary font-headline uppercase">The Reasoning Loop</h3>
+            <p class="text-base leading-relaxed opacity-80">
+              Un <strong>Agente</strong> utiliza el LLM como su motor de razonamiento, no como su base de datos. A través de un ciclo continuo, trasciende sus propios límites interactuando con herramientas externas.
+            </p>
+            <div class="flex flex-col gap-2 font-mono text-[10px] uppercase font-bold text-center">
+              <div class="grid grid-cols-4 gap-2">
+                <div class="bg-surface-container border border-primary p-3">Observe</div>
+                <div class="bg-surface-container border border-primary p-3">Interpret</div>
+                <div class="bg-surface-container border border-primary p-3">Plan</div>
+                <div class="bg-secondary text-white p-3">Adapt</div>
+              </div>
+              <div class="text-[9px] opacity-50 mt-2 tracking-[0.4em] italic">The Autonomous Cycle</div>
+            </div>
+          </div>
+          <div class="border-4 border-primary p-12 bg-white relative">
+            <div class="absolute top-0 right-0 p-4 text-primary opacity-20 halftone-bg w-full h-full -z-10"></div>
+            <h4 class="text-xl font-bold font-headline mb-6 uppercase">Agent Capabilities</h4>
+            <ul class="space-y-4 font-mono text-xs uppercase">
+              <li class="flex gap-3"><span class="text-secondary font-black">/</span> Google Search (Real-time data)</li>
+              <li class="flex gap-3"><span class="text-secondary font-black">/</span> Code Execution (Sandbox Python)</li>
+              <li class="flex gap-3"><span class="text-secondary font-black">/</span> API Interconnectivity (Actions)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="py-32 px-6 md:px-12 bg-surface-container">
+      <div class="max-w-7xl mx-auto text-center">
+        <h2 class="text-7xl font-bold font-headline tracking-tighter text-primary uppercase mb-16">05. Execution</h2>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center text-left">
+          <div class="md:col-span-7">
+            <div class="bg-tertiary text-white p-10 font-mono text-sm leading-relaxed no-radius shadow-2xl relative">
+              <div class="flex gap-2 mb-6">
+                <div class="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
+                <div class="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
+                <div class="w-3 h-3 rounded-full bg-[#27c93f]"></div>
+              </div>
+              <span class="text-secondary opacity-80"># Initialize Vertex AI Agent</span><br/>
+              tools = [<span class="text-primary-fixed-dim">google_search_retrieval</span>]<br/>
+              brain = <span class="text-primary-fixed-dim">GenerativeModel</span>(<span class="text-secondary">"gemini-1.5-flash-002"</span>)<br/><br/>
+
+              <span class="text-secondary opacity-80"># Start Reasoning Loop</span><br/>
+              response = brain.<span class="text-primary-fixed-dim">generate_content</span>(<br/>
+              &nbsp;&nbsp;<span class="text-secondary">"Plan my trip to Pereira with real flight dates"</span>,<br/>
+              &nbsp;&nbsp;tools=tools<br/>
+              )
+            </div>
+          </div>
+          <div class="md:col-span-5 space-y-8">
+            <h4 class="text-3xl font-bold font-headline uppercase text-secondary">Google Colab Hands-on</h4>
+            <p class="text-sm opacity-70 leading-relaxed font-body">
+              Activaremos el SDK de Vertex AI para transformar una simple petición en una serie de acciones autónomas. Cero instalación local, 100% arquitectura de agentes.
+            </p>
+            <button class="w-full bg-primary text-white py-6 font-bold uppercase tracking-widest hover:bg-secondary transition-all">
+              Launch Agent Environment
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-48 px-6 md:px-12 bg-surface text-center flex flex-col items-center">
+      <div class="max-w-4xl space-y-12">
+        <h2 class="text-5xl md:text-7xl font-black font-headline tracking-tighter text-primary uppercase leading-none">
+          Code for curiosity,<br/>
+          not just commerce.
+        </h2>
+        <div class="flex flex-col items-center gap-0 py-12">
+          <span class="text-9xl md:text-[12rem] font-black font-headline tracking-tighter text-secondary leading-[0.8]">GO</span>
+          <span class="text-9xl md:text-[12rem] font-black font-headline tracking-tighter text-on-surface leading-[0.8]">BEYOND</span>
+          <span class="text-9xl md:text-[12rem] font-black font-headline tracking-tighter text-primary leading-[0.8]">CHAT</span>
+        </div>
+        <p class="font-mono text-sm uppercase tracking-widest opacity-50">Próxima Parada: RAG 2.0 con mi compañero</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-full flex flex-col md:flex-row justify-between items-start gap-8 bg-[#f5f4ef] py-12 px-6 border-t border-outline-variant/10">
+    <div class="flex flex-col gap-4">
+      <div class="font-bold text-[#0047ab] text-xl font-headline tracking-tighter uppercase">The Architecture of Intelligence</div>
+      <p class="text-[#363636] font-mono text-[10px] leading-tight uppercase tracking-widest">© 2026 GDG PEREIRA / TECHNICAL ARCHIVE / BY MELISSA ESCOBAR G.</p>
+    </div>
+  </footer>
+
+  <div class="fixed bottom-6 right-6 w-24 h-24 halftone-bg opacity-20 pointer-events-none -z-10"></div>
+</body>
+</html>
